@@ -1,3 +1,4 @@
+import { useState } from "react";
 import ScreenRecorder from "../recorder";
 
 const features = [
@@ -39,6 +40,8 @@ const features = [
 ];
 
 export default function App() {
+  const [legalModal, setLegalModal] = useState(null); // "terms" | "privacy" | null
+
   const scrollToRecorder = () => {
     document.getElementById("recorder")?.scrollIntoView({ behavior: "smooth" });
   };
@@ -214,6 +217,21 @@ export default function App() {
           Configure your settings below and hit record. It's that simple.
         </p>
         <ScreenRecorder />
+        <p style={{
+          textAlign: "center", fontSize: 11, color: "#4a4a6a", marginTop: 24, lineHeight: 1.6,
+        }}>
+          By recording, you confirm that you have the right to capture the content on your screen.{" "}
+          <button
+            onClick={() => setLegalModal("terms")}
+            style={{
+              background: "none", border: "none", color: "#5a5a8a",
+              cursor: "pointer", fontFamily: "inherit", fontSize: 11,
+              textDecoration: "underline", textUnderlineOffset: 2, padding: 0,
+            }}
+          >
+            Terms of Use
+          </button>
+        </p>
       </section>
 
       {/* How It Works */}
@@ -272,10 +290,139 @@ export default function App() {
             color: "#8888aa",
           }}>CodeCast</span>
         </div>
-        <p style={{ fontSize: 12, color: "#4a4a6a", margin: 0 }}>
+        <p style={{ fontSize: 12, color: "#4a4a6a", margin: "0 0 12px" }}>
           Free screen recorder. No account. No install. 100% private.
         </p>
+        <div style={{ display: "flex", justifyContent: "center", gap: 20, fontSize: 12 }}>
+          <button
+            onClick={() => setLegalModal("terms")}
+            style={{
+              background: "none", border: "none", color: "#5a5a7a",
+              cursor: "pointer", fontFamily: "inherit", fontSize: 12,
+              textDecoration: "underline", textUnderlineOffset: 3,
+            }}
+          >
+            Terms of Use
+          </button>
+          <button
+            onClick={() => setLegalModal("privacy")}
+            style={{
+              background: "none", border: "none", color: "#5a5a7a",
+              cursor: "pointer", fontFamily: "inherit", fontSize: 12,
+              textDecoration: "underline", textUnderlineOffset: 3,
+            }}
+          >
+            Privacy Policy
+          </button>
+        </div>
+        <p style={{ fontSize: 11, color: "#3a3a5a", marginTop: 12 }}>
+          By using CodeCast, you agree to our Terms of Use.
+        </p>
       </footer>
+
+      {/* Legal Modal */}
+      {legalModal && (
+        <div
+          onClick={() => setLegalModal(null)}
+          style={{
+            position: "fixed", inset: 0, zIndex: 10001,
+            background: "rgba(0,0,0,0.8)", backdropFilter: "blur(8px)",
+            display: "flex", alignItems: "center", justifyContent: "center",
+            padding: 20,
+          }}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            style={{
+              background: "#13132a", border: "1px solid rgba(255,255,255,0.1)",
+              borderRadius: 20, padding: "32px 36px", maxWidth: 640,
+              width: "100%", maxHeight: "80vh", overflowY: "auto",
+              color: "#c0c0d8", fontSize: 13, lineHeight: 1.8,
+            }}
+          >
+            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 24 }}>
+              <h2 style={{ fontSize: 22, fontWeight: 800, color: "#e0e0f0", margin: 0 }}>
+                {legalModal === "terms" ? "Terms of Use" : "Privacy Policy"}
+              </h2>
+              <button
+                onClick={() => setLegalModal(null)}
+                style={{
+                  background: "rgba(255,255,255,0.08)", border: "none",
+                  color: "#8888aa", width: 32, height: 32, borderRadius: 8,
+                  cursor: "pointer", fontSize: 16, fontWeight: 700,
+                }}
+              >
+                X
+              </button>
+            </div>
+
+            {legalModal === "terms" ? (
+              <div>
+                <p style={{ color: "#6a6a8a", marginBottom: 16 }}>Last updated: February 2026</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>1. Acceptance of Terms</h3>
+                <p>By accessing and using CodeCast ("the Service"), you agree to be bound by these Terms of Use. If you do not agree to these terms, do not use the Service.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>2. Permitted Use</h3>
+                <p>CodeCast is a screen recording tool intended for lawful purposes, including but not limited to creating tutorials, presentations, demos, video calls, and personal recordings. You may only record content that you own, have created, or have explicit permission to record.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>3. Prohibited Use</h3>
+                <p>You agree NOT to use CodeCast to:</p>
+                <ul style={{ paddingLeft: 20, margin: "8px 0" }}>
+                  <li>Record copyrighted content without authorization (including but not limited to movies, TV shows, live streams, and music from streaming platforms)</li>
+                  <li>Circumvent or bypass any digital rights management (DRM) or content protection mechanisms</li>
+                  <li>Create unauthorized copies or reproductions of protected content</li>
+                  <li>Record private conversations or meetings without consent from all participants</li>
+                  <li>Engage in any activity that violates applicable local, national, or international laws</li>
+                </ul>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>4. User Responsibility</h3>
+                <p>You are solely responsible for ensuring that your use of CodeCast complies with all applicable laws, including copyright law, privacy law, and the terms of service of any third-party platforms you interact with. CodeCast does not monitor, control, or take responsibility for how users utilize the recording functionality.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>5. No Data Collection</h3>
+                <p>CodeCast operates entirely in your browser. No recordings, personal data, or usage information are transmitted to any server. All processing happens locally on your device.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>6. Disclaimer of Warranties</h3>
+                <p>CodeCast is provided "as is" without warranties of any kind, express or implied. We do not guarantee uninterrupted or error-free operation, compatibility with all browsers or systems, or fitness for any particular purpose.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>7. Limitation of Liability</h3>
+                <p>In no event shall CodeCast or its developers be liable for any direct, indirect, incidental, consequential, or punitive damages arising from your use of the Service, including any legal consequences resulting from unauthorized recording of copyrighted or protected content.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>8. Indemnification</h3>
+                <p>You agree to indemnify and hold harmless CodeCast and its developers from any claims, damages, losses, or expenses (including legal fees) arising from your use of the Service or violation of these Terms.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>9. Changes to Terms</h3>
+                <p>We reserve the right to modify these Terms at any time. Continued use of the Service after changes constitutes acceptance of the new Terms.</p>
+              </div>
+            ) : (
+              <div>
+                <p style={{ color: "#6a6a8a", marginBottom: 16 }}>Last updated: February 2026</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>1. Overview</h3>
+                <p>CodeCast is committed to your privacy. This policy explains what data we collect (or rather, don't collect) when you use our screen recording tool.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>2. Data Collection</h3>
+                <p><strong style={{ color: "#2ed573" }}>We collect no data.</strong> CodeCast runs entirely in your browser. Your recordings, webcam feed, microphone audio, and all settings remain on your device at all times. Nothing is uploaded to any server.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>3. Recordings</h3>
+                <p>All recordings are processed locally using your browser's built-in APIs (MediaRecorder, Canvas, getUserMedia, getDisplayMedia). Recorded files are stored temporarily in browser memory and are only saved to your device when you click "Download." We have no access to your recordings.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>4. Cookies & Tracking</h3>
+                <p>CodeCast does not use cookies, analytics, tracking pixels, or any form of user tracking. We do not use Google Analytics, Facebook Pixel, or any third-party tracking services.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>5. Third-Party Services</h3>
+                <p>CodeCast loads Google Fonts for typography. This is the only external request made by the application. Google's privacy policy applies to that request.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>6. Browser Permissions</h3>
+                <p>CodeCast requests access to your screen, camera, and microphone through standard browser permission prompts. These permissions are used solely for recording functionality and can be revoked at any time through your browser settings.</p>
+
+                <h3 style={{ fontSize: 15, fontWeight: 700, color: "#e0e0f0", margin: "20px 0 8px" }}>7. Contact</h3>
+                <p>If you have questions about this Privacy Policy, please reach out through our website.</p>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&family=JetBrains+Mono:wght@400;600;700;800&display=swap');
