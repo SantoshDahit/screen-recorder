@@ -1,135 +1,147 @@
 import { useState } from "react";
 import ScreenRecorder from "../recorder";
 
-const features = [
+const specs = [
   {
     title: "Private by design",
-    desc: "The video is produced in your browser with the MediaRecorder API. Nothing is uploaded, ever — there is no server to upload to.",
+    desc: "The file is produced in this tab with the MediaRecorder API. Nothing is uploaded, ever — there is no server to upload it to.",
   },
   {
     title: "Screen, camera, or both",
-    desc: "Capture your screen with a webcam overlay in the corner, or record either one on its own.",
+    desc: "Capture your screen with a webcam overlay in any corner, or record either one on its own.",
   },
   {
     title: "Vertical, square, up to 4K",
-    desc: "Record at 720p, 1080p or 4K — in 16:9, vertical 9:16 for TikTok, Reels and Shorts, or square 1:1. The screen sits on a blurred backdrop, nothing gets cut off.",
+    desc: "720p, 1080p or 4K in 16:9, vertical 9:16 for Reels and Shorts, or square 1:1. The screen is fitted onto a blurred backdrop, so nothing gets cropped away.",
   },
   {
     title: "MP4 and WebM",
-    desc: "Downloads as MP4 where the browser supports it, WebM otherwise. Both open in any editor.",
+    desc: "Saves as MP4 where the browser encodes it, WebM otherwise. Both open in any editor.",
   },
   {
     title: "Region capture",
-    desc: "Record the whole screen, or drag out a region and record just that part.",
+    desc: "Record the whole screen, or drag out a rectangle and record only that.",
   },
   {
     title: "Nothing to install",
-    desc: "No extension, no desktop app, no account. Works in Chrome, Edge and Brave today.",
+    desc: "No extension, no desktop app, no account, no watermark, no time limit.",
   },
 ];
 
 const steps = [
-  { n: "01", title: "Choose a mode", desc: "Screen with camera overlay, screen only, or camera only." },
-  { n: "02", title: "Pick a quality", desc: "720p, 1080p, or 4K. Turn the mic on if you want narration." },
-  { n: "03", title: "Hit record", desc: "The browser asks which screen or window to share. Pick one, done." },
-  { n: "04", title: "Download", desc: "Stop, preview, and save the file straight to your machine." },
+  { n: "01", title: "Pick a mode", desc: "Screen with a camera overlay, screen only, or camera only." },
+  { n: "02", title: "Set the output", desc: "Aspect ratio, quality, and mic — the stage previews the frame as you change it." },
+  { n: "03", title: "Record", desc: "The browser asks which screen or window to share. Pick one and a 3-second countdown starts." },
+  { n: "04", title: "Download", desc: "Stop, watch it back, and save the file straight to your machine." },
 ];
+
+const camGlyph = (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <rect x="2.5" y="6" width="13" height="12" rx="2.5" />
+    <path d="M15.5 10.5l6-3.5v10l-6-3.5" />
+  </svg>
+);
 
 export default function App() {
   const [legalModal, setLegalModal] = useState(null); // "terms" | "privacy" | null
 
-  const scrollToRecorder = () => {
-    document.getElementById("recorder")?.scrollIntoView({ behavior: "smooth" });
-  };
-  const scrollToHow = () => {
-    document.getElementById("how")?.scrollIntoView({ behavior: "smooth" });
-  };
+  const scrollTo = (id) => () =>
+    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
 
   return (
     <div className="page">
-      {/* Nav */}
-      <header className="container nav">
-        <div className="wordmark">
-          <span className="rec-dot" aria-hidden="true" />
-          CodeCast
+      <div className="grain" aria-hidden="true" />
+
+      {/* ---------------------------------------------------------- nav --- */}
+      <header className="nav">
+        <div className="container nav-inner">
+          <div className="wordmark">
+            <span className="dot" aria-hidden="true" />
+            CodeCast
+          </div>
+          <nav className="nav-links">
+            <button className="btn btn-quiet hide-sm" onClick={scrollTo("how")}>
+              How it works
+            </button>
+            <button className="btn btn-quiet hide-sm" onClick={() => setLegalModal("privacy")}>
+              Privacy
+            </button>
+            <button className="btn btn-ghost" onClick={scrollTo("recorder")}>
+              Open recorder
+            </button>
+          </nav>
         </div>
-        <nav className="nav-links">
-          <button className="text-link" onClick={scrollToHow}>How it works</button>
-          <button className="text-link" onClick={() => setLegalModal("privacy")}>Privacy</button>
-          <button className="btn btn-small" onClick={scrollToRecorder}>Record</button>
-        </nav>
       </header>
 
-      <div className="container rule" role="presentation" />
-
-      {/* Hero */}
+      {/* --------------------------------------------------------- hero --- */}
       <section className="container hero">
-        <p className="eyebrow">Free · Runs in your browser · Nothing uploads</p>
+        <p className="eyebrow">
+          <span className="dot sm" aria-hidden="true" />
+          Free · Runs in your browser · Nothing uploads
+        </p>
         <h1>
-          A screen recorder that
-          <br />
-          stays <em>out of your way.</em>
+          A screen recorder that stays <span className="dim">out of your way.</span>
         </h1>
         <p className="lede">
-          Record your screen — with your camera, your mic, or neither.
-          Everything happens in this tab, and the file lands on your machine.
-          No account, no watermark, no time limit.
+          Record your screen — with your camera, your mic, or neither. Everything happens in
+          this tab and the file lands on your machine. No account, no watermark, no time limit.
         </p>
         <div className="hero-actions">
-          <button className="btn btn-primary" onClick={scrollToRecorder}>
-            Open the recorder
+          <button className="btn btn-solid btn-lg" onClick={scrollTo("recorder")}>
+            Start recording
           </button>
-          <button className="text-link arrow-link" onClick={scrollToHow}>
+          <button className="arrow" onClick={scrollTo("how")}>
             See how it works ↓
           </button>
         </div>
-        <p className="fine-print mono">Works in Chrome, Edge and Brave. Firefox and Safari support most features.</p>
-      </section>
+        <p className="fine">
+          Chrome, Edge and Brave get every feature. Firefox and Safari support most of them.
+        </p>
 
-      <div className="container hero-strip mono" aria-hidden="true">
-        <span>screen + camera / 1080p / mic on</span>
-        <span className="live"><span className="rec-dot blink" /> REC 00:12:47</span>
-      </div>
-
-      {/* Features */}
-      <section className="container section">
-        <p className="section-label mono">01 — What it does</p>
-        <h2>Everything you need, nothing you don&rsquo;t.</h2>
-        <div className="feature-grid">
-          {features.map((f, i) => (
-            <div key={f.title} className="feature">
-              <span className="feature-index mono">{String(i + 1).padStart(2, "0")}</span>
-              <h3>{f.title}</h3>
-              <p>{f.desc}</p>
+        {/* Product mock — stands in for a screenshot, built from CSS only */}
+        <div className="mock" aria-hidden="true">
+          <div className="mock-bar">
+            <span className="mock-dots">
+              <i />
+              <i />
+              <i />
+            </span>
+            <span className="mono mock-title">screen + camera · 1080p · 16:9 · mic on</span>
+            <span className="rec-pill">
+              <span className="dot sm blink" />
+              REC 00:12:47
+            </span>
+          </div>
+          <div className="mock-stage">
+            <div className="mock-side">
+              {["70%", "92%", "58%", "84%", "66%", "40%", "76%", "62%", "88%"].map((w, i) => (
+                <div key={i} className="mock-line" style={{ width: w }} />
+              ))}
             </div>
-          ))}
+            <div className="mock-main">
+              {["42%", "68%", "54%", "76%", "34%", "61%", "48%", "72%", "38%", "66%", "52%", "74%"].map((w, i) => (
+                <div
+                  key={i}
+                  className={`mock-line${i === 2 ? " accent" : ""}`}
+                  style={{ width: w }}
+                />
+              ))}
+            </div>
+            <div className="mock-bubble">{camGlyph}</div>
+          </div>
         </div>
       </section>
 
-      {/* Recorder */}
+      {/* ----------------------------------------------------- what it does */}
       <section className="container section">
-        <p className="section-label mono">02 — The recorder</p>
-        <h2>Ready when you are.</h2>
-        <p className="section-sub">
-          Set it up below and press record. The browser will ask what to share.
-        </p>
-        <ScreenRecorder />
-        <p className="fine-print center">
-          By recording, you confirm that you have the right to capture the content on your screen.{" "}
-          <button className="inline-link" onClick={() => setLegalModal("terms")}>
-            Terms of Use
-          </button>
-        </p>
-      </section>
-
-      {/* How it works */}
-      <section id="how" className="container section">
-        <p className="section-label mono">03 — How it works</p>
-        <h2>Four steps, about ten seconds.</h2>
-        <div className="steps">
-          {steps.map((s) => (
-            <div key={s.n} className="step">
-              <span className="mono step-n">{s.n}</span>
+        <div className="section-head">
+          <p className="section-label">01 — What it does</p>
+          <h2>Everything you need, nothing you don&rsquo;t.</h2>
+        </div>
+        <div className="specs">
+          {specs.map((s, i) => (
+            <div key={s.title} className="spec-row">
+              <span className="spec-n">{String(i + 1).padStart(2, "0")}</span>
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
             </div>
@@ -137,28 +149,74 @@ export default function App() {
         </div>
       </section>
 
-      {/* Footer */}
+      {/* ------------------------------------------------------ the console */}
+      <section className="container section">
+        <div className="section-head">
+          <p className="section-label">02 — The recorder</p>
+          <h2>Ready when you are.</h2>
+          <p className="section-sub">
+            Set the output, then hit record. The browser will ask what to share.
+          </p>
+        </div>
+        <ScreenRecorder />
+        <p className="fine center">
+          By recording, you confirm you have the right to capture what is on your screen.{" "}
+          <button className="link" onClick={() => setLegalModal("terms")}>
+            Terms of Use
+          </button>
+        </p>
+      </section>
+
+      {/* ------------------------------------------------------ how it works */}
+      <section id="how" className="container section">
+        <div className="section-head">
+          <p className="section-label">03 — How it works</p>
+          <h2>Four steps, about ten seconds.</h2>
+        </div>
+        <div className="steps">
+          {steps.map((s) => (
+            <div key={s.n} className="step">
+              <span className="step-n">{s.n}</span>
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      {/* -------------------------------------------------------- footer --- */}
       <footer className="container footer">
         <div className="rule" role="presentation" />
         <div className="footer-row">
-          <div className="wordmark small">
-            <span className="rec-dot" aria-hidden="true" />
+          <div className="wordmark">
+            <span className="dot" aria-hidden="true" />
             CodeCast
           </div>
           <div className="footer-links">
-            <button className="inline-link" onClick={() => setLegalModal("terms")}>Terms of Use</button>
-            <button className="inline-link" onClick={() => setLegalModal("privacy")}>Privacy Policy</button>
+            <button className="link" onClick={() => setLegalModal("terms")}>
+              Terms of Use
+            </button>
+            <button className="link" onClick={() => setLegalModal("privacy")}>
+              Privacy Policy
+            </button>
           </div>
         </div>
-        <p className="fine-print">
-          Free screen recorder. No account, no install, no tracking — your recordings never leave your device.
+        <p className="fine">
+          Free screen recorder. No account, no install, no tracking — your recordings never
+          leave your device.
         </p>
       </footer>
 
-      {/* Legal Modal */}
+      {/* --------------------------------------------------------- modal --- */}
       {legalModal && (
         <div className="modal-backdrop" onClick={() => setLegalModal(null)}>
-          <div className="modal" onClick={(e) => e.stopPropagation()}>
+          <div
+            className="modal"
+            role="dialog"
+            aria-modal="true"
+            aria-label={legalModal === "terms" ? "Terms of Use" : "Privacy Policy"}
+            onClick={(e) => e.stopPropagation()}
+          >
             <div className="modal-head">
               <h2>{legalModal === "terms" ? "Terms of Use" : "Privacy Policy"}</h2>
               <button className="modal-close" onClick={() => setLegalModal(null)} aria-label="Close">
@@ -168,7 +226,7 @@ export default function App() {
 
             {legalModal === "terms" ? (
               <div className="modal-body">
-                <p className="muted">Last updated: February 2026</p>
+                <p className="modal-stamp">Last updated: February 2026</p>
 
                 <h3>1. Acceptance of Terms</h3>
                 <p>By accessing and using CodeCast ("the Service"), you agree to be bound by these Terms of Use. If you do not agree to these terms, do not use the Service.</p>
@@ -206,7 +264,7 @@ export default function App() {
               </div>
             ) : (
               <div className="modal-body">
-                <p className="muted">Last updated: February 2026</p>
+                <p className="modal-stamp">Last updated: February 2026</p>
 
                 <h3>1. Overview</h3>
                 <p>CodeCast is committed to your privacy. This policy explains what data we collect (or rather, don't collect) when you use our screen recording tool.</p>
@@ -233,176 +291,6 @@ export default function App() {
           </div>
         </div>
       )}
-
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap');
-
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        html { scroll-behavior: smooth; }
-
-        .page {
-          min-height: 100vh;
-          background: #F6F4EE;
-          color: #1F1C17;
-          font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-          font-size: 15px;
-          line-height: 1.6;
-          -webkit-font-smoothing: antialiased;
-        }
-        .mono { font-family: 'JetBrains Mono', monospace; }
-        .container { max-width: 1020px; margin: 0 auto; padding: 0 28px; }
-        .rule { border-top: 1px solid #E1DCD0; }
-
-        h1, h2 {
-          font-family: 'Instrument Serif', Georgia, serif;
-          font-weight: 400;
-          letter-spacing: -0.01em;
-          color: #1F1C17;
-        }
-        h1 { font-size: clamp(44px, 7vw, 76px); line-height: 1.02; }
-        h1 em { font-style: italic; }
-        h2 { font-size: clamp(28px, 4vw, 40px); line-height: 1.1; margin-bottom: 14px; }
-
-        /* Nav */
-        .nav {
-          display: flex; justify-content: space-between; align-items: center;
-          padding-top: 22px; padding-bottom: 22px;
-        }
-        .wordmark {
-          display: flex; align-items: center; gap: 9px;
-          font-family: 'Instrument Serif', Georgia, serif;
-          font-size: 23px; color: #1F1C17;
-        }
-        .wordmark.small { font-size: 18px; }
-        .rec-dot {
-          width: 9px; height: 9px; border-radius: 50%;
-          background: #C93B2B; display: inline-block; flex: none;
-        }
-        .rec-dot.blink { animation: blink 1.4s steps(1) infinite; }
-        @keyframes blink { 50% { opacity: 0.25; } }
-        .nav-links { display: flex; align-items: center; gap: 26px; }
-
-        /* Buttons & links */
-        .btn {
-          font-family: inherit; font-size: 14px; font-weight: 500;
-          color: #F6F4EE; background: #1F1C17;
-          border: 1px solid #1F1C17; border-radius: 6px;
-          padding: 11px 22px; cursor: pointer;
-          transition: background 0.15s, color 0.15s;
-        }
-        .btn:hover { background: #C93B2B; border-color: #C93B2B; }
-        .btn-small { padding: 8px 16px; font-size: 13px; }
-        .btn-primary { padding: 13px 28px; font-size: 15px; }
-        .text-link, .inline-link {
-          background: none; border: none; cursor: pointer;
-          font-family: inherit; font-size: 14px; color: #1F1C17; padding: 0;
-        }
-        .text-link:hover { color: #C93B2B; }
-        .inline-link {
-          font-size: inherit; color: #6E675C;
-          text-decoration: underline; text-underline-offset: 3px;
-        }
-        .inline-link:hover { color: #C93B2B; }
-        .arrow-link { color: #6E675C; }
-        .arrow-link:hover { color: #C93B2B; }
-
-        /* Hero */
-        .hero { padding-top: 86px; padding-bottom: 60px; max-width: 1020px; }
-        .eyebrow {
-          font-family: 'JetBrains Mono', monospace;
-          font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-          color: #8C8474; margin-bottom: 26px;
-        }
-        .lede {
-          font-size: 17px; color: #57503F; max-width: 540px;
-          margin: 24px 0 34px;
-        }
-        .hero-actions { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
-        .fine-print { font-size: 12px; color: #9B9384; margin-top: 26px; }
-        .fine-print.center { text-align: center; margin-top: 22px; }
-
-        .hero-strip {
-          display: flex; justify-content: space-between; align-items: center;
-          border-top: 1px solid #E1DCD0; border-bottom: 1px solid #E1DCD0;
-          padding-top: 12px; padding-bottom: 12px;
-          font-size: 12px; color: #8C8474;
-        }
-        .hero-strip .live { display: flex; align-items: center; gap: 8px; color: #C93B2B; }
-
-        /* Sections */
-        .section { padding-top: 84px; padding-bottom: 20px; }
-        .section-label {
-          font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
-          color: #8C8474; margin-bottom: 14px;
-        }
-        .section-sub { color: #57503F; margin-bottom: 36px; max-width: 480px; }
-
-        /* Features */
-        .feature-grid {
-          display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-          gap: 0 48px; margin-top: 36px;
-        }
-        .feature { border-top: 1px solid #E1DCD0; padding: 20px 0 30px; }
-        .feature-index {
-          font-size: 12px; color: #B3AB9B; display: block; margin-bottom: 12px;
-        }
-        .feature h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
-        .feature p { font-size: 14px; color: #6E675C; }
-
-        /* Steps */
-        .steps {
-          display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-          gap: 32px; margin-top: 40px;
-        }
-        .step { border-left: 1px solid #E1DCD0; padding-left: 18px; }
-        .step-n { font-size: 12px; color: #C93B2B; display: block; margin-bottom: 10px; }
-        .step h3 { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
-        .step p { font-size: 13.5px; color: #6E675C; }
-
-        /* Footer */
-        .footer { padding-top: 90px; padding-bottom: 40px; }
-        .footer-row {
-          display: flex; justify-content: space-between; align-items: center;
-          flex-wrap: wrap; gap: 14px; padding: 22px 0 10px;
-        }
-        .footer-links { display: flex; gap: 22px; font-size: 13px; }
-        .footer .fine-print { margin-top: 6px; }
-
-        /* Modal */
-        .modal-backdrop {
-          position: fixed; inset: 0; z-index: 10001;
-          background: rgba(31,28,23,0.45);
-          display: flex; align-items: center; justify-content: center;
-          padding: 20px;
-        }
-        .modal {
-          background: #FBFAF6; border: 1px solid #E1DCD0; border-radius: 10px;
-          padding: 34px 38px; max-width: 640px; width: 100%;
-          max-height: 80vh; overflow-y: auto;
-          box-shadow: 0 24px 60px rgba(31,28,23,0.18);
-        }
-        .modal-head {
-          display: flex; justify-content: space-between; align-items: center;
-          margin-bottom: 20px;
-        }
-        .modal-head h2 { margin: 0; font-size: 30px; }
-        .modal-close {
-          background: none; border: 1px solid #E1DCD0; color: #6E675C;
-          width: 32px; height: 32px; border-radius: 6px;
-          cursor: pointer; font-size: 18px; line-height: 1;
-        }
-        .modal-close:hover { color: #C93B2B; border-color: #C93B2B; }
-        .modal-body { font-size: 14px; color: #4A4437; line-height: 1.75; }
-        .modal-body h3 { font-size: 15px; font-weight: 600; color: #1F1C17; margin: 20px 0 6px; }
-        .modal-body ul { padding-left: 20px; margin: 8px 0; }
-        .modal-body .muted { color: #9B9384; margin-bottom: 6px; }
-        .modal-body strong { color: #C93B2B; }
-
-        @media (max-width: 640px) {
-          .nav-links .text-link { display: none; }
-          .hero { padding-top: 56px; }
-        }
-      `}</style>
     </div>
   );
 }
